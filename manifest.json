@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Reddit Clean Print",
+    "version": "1.0.0",
+    "description": "Cleans Reddit post pages for printing to PDF: expands comments, removes sidebars and fills the whole width with content",
+    "permissions": ["tabs"],
+    "host_permissions": ["*://www.reddit.com/*"],
+    "background": {
+        "scripts": ["background.js"],
+        "type": "module"
+    },
+    "action": {
+        "default_title": "Print Reddit as PDF"
+    },
+    "content_scripts": [{
+            "matches": ["*://www.reddit.com/*"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "reddit-print-clean@example.com"
+        }
+    }
+}
